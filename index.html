@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M7NRJ7L4');</script>
+<!-- End Google Tag Manager -->
+<meta name="google-site-verification" content="wrmHt1IGXl0CQY2EDgTRNiMlyTBXXhNHbzPrS8C6MPs">
+<meta name="build-time" content="2026-08-23">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%23dc2626%22/><text x=%2216%22 y=%2223%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2218%22>E</text></svg>">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EBF Servicios · Arquitectura BIM · Chile</title>
+<meta name="description" content="EBF Servicios · Modelado BIM, cubicaciones, presupuestos de obras y análisis de precios unitarios en Chile. Especialistas en BIM LOD 100 al LOD 400, BIM infraestructura, puentes y carreteras. Santiago, Chile.">
+<meta name="keywords" content="modelado BIM Chile, presupuesto obras construccion, cubicacion obras, analisis precios unitarios, BIM LOD 100, BIM LOD 200, BIM LOD 300, BIM LOD 400, BIM infraestructura, BIM puentes, BIM carreteras, presupuesto licitacion obras, coordinacion BIM Santiago">
+<meta name="author" content="EBF Servicios">
+<meta name="robots" content="index, follow">
+<meta name="geo.region" content="CL-RM">
+<meta name="geo.placename" content="Santiago, Chile">
+<link rel="canonical" href="https://ebf.cl/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EBF Servicios · Modelado BIM y Presupuestos de Obras Chile">
+<meta property="og:description" content="Especialistas en Modelado BIM LOD 100-400, cubicaciones, presupuestos de obras, análisis de precios unitarios y BIM para infraestructura en Chile.">
+<meta property="og:url" content="https://ebf.cl/">
+<meta property="og:site_name" content="EBF Servicios">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80">
+<meta name="twitter:title" content="EBF Servicios · Modelado BIM y Presupuestos de Obras Chile">
+<meta name="twitter:description" content="Modelado BIM LOD 400, cubicaciones, presupuestos de licitación y coordinación BIM para obras de construcción e infraestructura en Chile.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"EBF Servicios","description":"Empresa especializada en Modelado BIM, cubicaciones, presupuestos de obras y análisis de precios unitarios en Chile","url":"https://ebf.cl/","telephone":"+56968010204","email":"contacto@ebfservicios.cl","address":{"@type":"PostalAddress","streetAddress":"Dr. Lucas Sierra 2807, Dpto 420","addressLocality":"Santiago","addressRegion":"Región Metropolitana","addressCountry":"CL"},"geo":{"@type":"GeoCoordinates","latitude":-33.4569,"longitude":-70.6483},"openingHours":["Tu 11:00-17:00","Fr 11:00-17:00"],"serviceArea":{"@type":"Country","name":"Chile"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Servicios BIM","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Modelado BIM LOD 100 al LOD 400"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Cubicaciones y Presupuestos de Obras"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Análisis de Precios Unitarios"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Presupuestos de Licitación de Obras"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"BIM Infraestructura, Puentes y Carreteras"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Coordinación BIM Multidisciplinaria"}}]},"sameAs":["https://ebf.cl"]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--R:#C0201E;--Rl:#E8302E;--K:#080808;--K2:#111111;--K3:#1A1A1A;--W:#F0EBE3;--W2:#9E9690;--W3:#5A5550;--F:'Bebas Neue',sans-serif;--B:'DM Sans',sans-serif;--M:'Space Mono',monospace}
+html{scroll-behavior:smooth}
+body{background:var(--K);color:var(--W);font-family:var(--B);overflow-x:hidden}
+
+.scroll-bar{position:fixed;top:0;left:0;height:3px;background:var(--R);width:0%;z-index:9999;transition:width .1s linear}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;backdrop-filter:blur(20px);background:rgba(8,8,8,.9);border-bottom:1px solid rgba(192,32,30,.12);transition:padding .3s}
+nav.scrolled{padding:.7rem 3rem;background:rgba(8,8,8,.98)}
+.logo{font-family:var(--F);font-size:1.9rem;letter-spacing:.1em;cursor:pointer;line-height:1}
+.logo sub{display:block;font-family:var(--M);font-size:.34rem;letter-spacing:.38em;color:var(--R);margin-top:-6px}
+.logo span{color:var(--R)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--W2);text-decoration:none;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;position:relative;transition:color .2s;padding-bottom:2px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--R);transition:width .3s}
+.nav-links a:hover{color:var(--W)}.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:.8rem}
+.lang-toggle{display:flex;gap:.3rem}
+.lb{background:none;border:1px solid rgba(192,32,30,.3);color:var(--W2);padding:.22rem .55rem;cursor:pointer;font-size:.68rem;letter-spacing:.12em;font-family:var(--M);transition:all .22s}
+.lb.on{background:var(--R);border-color:var(--R);color:var(--W)}
+.wa-nav{display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#fff;padding:.35rem .9rem;font-size:.68rem;font-family:var(--B);font-weight:600;cursor:pointer;transition:background .2s;text-decoration:none;border-radius:2px}
+.wa-nav:hover{background:#1da851}
+.wa-svg{width:15px;height:15px;fill:white;flex-shrink:0}
+.hero{min-height:100vh;display:grid;grid-template-columns:55% 45%;position:relative;overflow:hidden}
+.hero-l{display:flex;flex-direction:column;justify-content:center;padding:9rem 3rem 5rem;position:relative;z-index:2}
+.hero-r{position:relative;overflow:hidden}
+.hero-r-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&q=80');background-size:cover;background-position:center;filter:brightness(.22) saturate(.4)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(192,32,30,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(192,32,30,.07) 1px,transparent 1px);background-size:52px 52px;animation:gp 22s linear infinite;z-index:1}
+@keyframes gp{to{background-position:52px 52px}}
+.hero-fade{position:absolute;inset:0;background:linear-gradient(90deg,var(--K) 0%,transparent 40%);z-index:2}
+.ch-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3}
+.ch{width:220px;height:220px;position:relative}
+.ch-ring1{position:absolute;inset:0;border:1px solid rgba(192,32,30,.3);border-radius:50%;animation:spin 25s linear infinite}
+.ch-ring2{position:absolute;inset:20px;border:1px dashed rgba(192,32,30,.18);border-radius:50%;animation:spin 18s linear infinite reverse}
+.ch-ring3{position:absolute;inset:44px;border:1px solid rgba(192,32,30,.12);border-radius:50%}
+.ch-h{position:absolute;top:50%;left:-30px;right:-30px;height:1px;background:rgba(192,32,30,.35)}
+.ch-v{position:absolute;left:50%;top:-30px;bottom:-30px;width:1px;background:rgba(192,32,30,.35)}
+.ch-dot{position:absolute;top:50%;left:50%;width:14px;height:14px;background:var(--R);transform:translate(-50%,-50%);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,32,30,.7)}70%{box-shadow:0 0 0 14px rgba(192,32,30,0)}}
+.ch-corner{position:absolute;width:16px;height:16px;border-color:var(--R);border-style:solid;border-width:0}
+.ch-corner.tl{top:0;left:0;border-top-width:1.5px;border-left-width:1.5px}
+.ch-corner.tr{top:0;right:0;border-top-width:1.5px;border-right-width:1.5px}
+.ch-corner.bl{bottom:0;left:0;border-bottom-width:1.5px;border-left-width:1.5px}
+.ch-corner.br{bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px}
+.ch-txt{position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);font-family:var(--M);font-size:.48rem;letter-spacing:.3em;color:rgba(192,32,30,.7);white-space:nowrap}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eyebrow{display:flex;align-items:center;gap:.8rem;margin-bottom:2rem}
+.ey-line{width:36px;height:1px;background:var(--R)}
+.ey-txt{font-family:var(--M);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--R)}
+.ey-dot{width:5px;height:5px;background:var(--R);border-radius:50%;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h1.hero-h{font-family:var(--F);font-size:clamp(4.5rem,8vw,7.8rem);line-height:.88;letter-spacing:.01em;margin-bottom:2rem}
+h1.hero-h .r{color:var(--R)}
+h1.hero-h .d{color:var(--W2)}
+.hero-sub{border-left:2px solid var(--R);padding-left:1.2rem;color:var(--W2);font-size:.95rem;font-weight:300;line-height:1.9;max-width:480px;margin-bottom:2.5rem}
+.ctas{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.btn-p{background:var(--R);color:var(--W);padding:1rem 2.2rem;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-family:var(--B);font-weight:600;cursor:pointer;border:none;transition:all .25s;position:relative;overflow:hidden}
+.btn-p::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.15);transform:translateX(-101%);transition:transform .3s}
+.btn-p:hover::before{transform:translateX(0)}
+.btn-p:hover{box-shadow:0 6px 28px rgba(192,32,30,.4);transform:translateY(-2px)}
+.btn-s{background:transparent;color:var(--W);border:1px solid rgba(240,235,227,.2);padding:1rem 1.8rem;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-family:var(--B);cursor:pointer;transition:all .22s}
+.btn-s:hover{border-color:var(--R);color:var(--R)}
+.btn-wa{display:flex;align-items:center;gap:.5rem;color:#25D366;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-family:var(--M);cursor:pointer;text-decoration:none;transition:color .2s}
+.btn-wa:hover{color:#1da851}
+.metrics{display:flex;gap:0;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(240,235,227,.07)}
+.met{flex:1;padding:0 2rem;border-right:1px solid rgba(240,235,227,.07)}
+.met:first-child{padding-left:0}.met:last-child{border-right:none}
+.met-n{font-family:var(--F);font-size:2.7rem;color:var(--R);line-height:1;display:block}
+.met-l{font-family:var(--M);font-size:.56rem;color:var(--W3);letter-spacing:.2em;text-transform:uppercase;margin-top:.3rem}
+.ticker{background:var(--R);padding:.5rem 0;overflow:hidden}
+.tk-track{display:flex;gap:2.5rem;animation:tk 20s linear infinite;width:max-content}
+.tk-item{font-family:var(--M);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,235,227,.9);white-space:nowrap}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section.sec{padding:7rem 3rem}
+.stag{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}
+.stag-l{width:30px;height:1px;background:var(--R)}
+.stag-t{font-family:var(--M);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--R)}
+h2.sh{font-family:var(--F);font-size:clamp(3rem,5vw,4.8rem);line-height:.92;margin-bottom:1.5rem}
+h2.sh .r{color:var(--R)}
+.intro{color:var(--W2);font-weight:300;max-width:580px;margin-bottom:4rem;line-height:1.9;font-size:.95rem}
+.sv-bg{position:relative;overflow:hidden;background:var(--K2)}
+.sv-bg::before{content:'';position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1400&q=70');background-size:cover;background-position:center;filter:brightness(.07) saturate(.3)}
+.sv-bg>*{position:relative;z-index:1}
+.sv-layout{display:grid;grid-template-columns:280px 1fr;gap:4rem;align-items:start}
+.sv-sticky{position:sticky;top:7rem}
+.sv-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(192,32,30,.15)}
+.sc{background:rgba(17,17,17,.96);padding:2.3rem;transition:background .3s;position:relative;overflow:hidden}
+.sc::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--R);transition:width .45s}
+.sc:hover{background:rgba(26,26,26,.98)}.sc:hover::after{width:100%}
+.sc-n{font-family:var(--M);font-size:.56rem;color:var(--R);letter-spacing:.16em;margin-bottom:.9rem;display:block}
+.sc-t{font-family:var(--F);font-size:1.5rem;margin-bottom:.7rem}
+.sc-d{color:var(--W2);font-size:.82rem;line-height:1.85;font-weight:300}
+.cl-bg{background:var(--K);padding:5rem 0;border-top:1px solid rgba(192,32,30,.07);border-bottom:1px solid rgba(192,32,30,.07);overflow:hidden}
+.cl-title{font-family:var(--M);font-size:.56rem;letter-spacing:.32em;text-transform:uppercase;color:var(--W3);text-align:center;margin-bottom:2.5rem}
+.mq-wr{position:relative;overflow:hidden}
+.mq-wr::before,.mq-wr::after{content:'';position:absolute;top:0;bottom:0;width:180px;z-index:2;pointer-events:none}
+.mq-wr::before{left:0;background:linear-gradient(90deg,var(--K),transparent)}
+.mq-wr::after{right:0;background:linear-gradient(-90deg,var(--K),transparent)}
+.mq-track{display:flex;gap:5rem;align-items:center;animation:mq 30s linear infinite;width:max-content}
+.mq-track:hover{animation-play-state:paused}
+.cl-img{height:46px;width:auto;max-width:140px;object-fit:contain;filter:grayscale(100%) brightness(.5);transition:all .4s;flex-shrink:0}
+.cl-img:hover{filter:grayscale(0%) brightness(1.1);transform:scale(1.1)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pj-bg{background:var(--K3)}
+.pj-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.pj-count{font-family:var(--M);font-size:.56rem;color:var(--W3);letter-spacing:.15em;margin-left:auto}
+.fb-f{background:transparent;border:1px solid rgba(240,235,227,.09);color:var(--W2);padding:.3rem .9rem;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-family:var(--M);cursor:pointer;transition:all .22s}
+.fb-f:hover,.fb-f.on{border-color:var(--R);color:var(--W);background:rgba(192,32,30,.07)}
+.pj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pcard{cursor:pointer;border-radius:12px;overflow:hidden;transition:transform .2s,box-shadow .2s;background:#fff}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.pcard.active-card{box-shadow:0 0 0 3px #dc2626;transform:translateY(-2px)}
+.pj-panel{grid-column:1/-1;background:#fff;border-radius:12px;overflow:hidden;display:none;margin-top:.5rem}
+.pj-panel.open{display:block;animation:panelIn .3s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.pj-panel-inner{display:grid;grid-template-columns:300px 1fr;min-height:680px}
+.pj-panel-info{padding:2rem;background:#fff;display:flex;flex-direction:column;gap:.9rem;overflow-y:auto;border-right:1px solid #f0f0f0}
+.pj-panel-cat{font-size:.7rem;font-weight:700;color:#dc2626;text-transform:uppercase;letter-spacing:.12em}
+.pj-panel-title{font-size:1.35rem;font-weight:800;color:#111;line-height:1.25}
+.pj-panel-desc{font-size:.85rem;color:#444;line-height:1.78;white-space:pre-line;flex:1}
+.pj-panel-meta{font-size:.8rem;color:#777;display:flex;flex-direction:column;gap:.3rem}
+.pj-panel-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.pj-panel-btns{display:flex;gap:.6rem;margin-top:.5rem;flex-wrap:wrap}
+.pj-panel-close{background:#111;color:#fff;border:none;padding:.6rem 1.2rem;font-size:.78rem;border-radius:6px;cursor:pointer}
+.pj-panel-close:hover{background:#444}
+/* Proporción áurea φ=1.618 — el viewer es la parte larga del rectángulo dorado */
+.pj-panel-viewer{position:relative;background:#1a1a1a;overflow:hidden;min-height:680px;aspect-ratio:16/9.9}
+.pj-panel-viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.pj-panel-no3d{display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:1rem;padding:3rem;text-align:center}
+.pj-panel-no3d p{color:#888;font-size:.88rem;max-width:320px;line-height:1.6}
+.pcard{height:600px;perspective:1000px}
+.pcard-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.pcard-front,.pcard-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;overflow:hidden}
+.pcard-front{background:#fff;display:flex;flex-direction:column}
+.pcard-imgs{position:relative;height:25rem;flex-shrink:0;overflow:hidden}
+.pcard-img{position:absolute;inset:0;transition:opacity .5s}
+.pcard-img img{width:100%;height:100%;object-fit:cover}
+.pcard-img.active{opacity:1}.pcard-img.inactive{opacity:0}
+.pcard-nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:1rem;opacity:0;transition:opacity .2s}
+.pcard-front:hover .pcard-nav{opacity:1}
+.pcard-nav-btn{background:rgba(0,0,0,.5);color:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.pcard-nav-btn:hover{background:rgba(0,0,0,.75)}
+.pcard-info{padding:1.2rem 1.5rem;flex:1;display:flex;flex-direction:column}
+.pcard-title{font-size:1.15rem;font-weight:700;color:#111;margin-bottom:.5rem}
+.pcard-desc{font-size:.82rem;color:#555;margin-bottom:.7rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.pcard-tag{background:#f3f4f6;color:#555;font-size:.72rem;padding:.15rem .6rem;border-radius:999px}
+.pcard-details{font-size:.78rem;color:#777;display:flex;flex-direction:column;gap:.15rem}
+.pcard-btns{position:absolute;bottom:1rem;right:1rem;display:flex;gap:.5rem;z-index:10}
+.btn-info{background:#111;color:#fff;padding:.5rem 1rem;font-size:.78rem;border:none;border-radius:6px;cursor:pointer;transition:background .2s}
+.btn-info:hover{background:#333}
+.btn-3d{background:#dc2626;color:#fff;padding:.5rem 1rem;font-size:.78rem;border:none;border-radius:6px;cursor:pointer;transition:background .2s}
+.btn-3d:hover{background:#b91c1c}
+.ag-bg{position:relative;overflow:hidden;background:var(--K2)}
+.ag-bg::before{content:'';position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=70');background-size:cover;background-position:center top;filter:brightness(.07) saturate(.2)}
+.ag-bg>*{position:relative;z-index:1}
+.ag-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.ag-feats{display:flex;flex-direction:column;gap:.9rem;margin-top:2rem}
+.ag-feat{display:flex;gap:1rem;padding:1rem;background:rgba(192,32,30,.05);border:1px solid rgba(192,32,30,.12)}
+.ag-ic{width:32px;height:32px;background:var(--R);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem}
+.ag-ft{font-family:var(--F);font-size:.95rem;letter-spacing:.04em;margin-bottom:.2rem}
+.ag-fd{font-size:.78rem;color:var(--W2);font-weight:300;line-height:1.6}
+.cal-box{background:rgba(17,17,17,.96);border:1px solid rgba(192,32,30,.18);padding:2.5rem;position:relative}
+.cal-box::before{content:'';position:absolute;top:0;left:0;width:55px;height:2px;background:var(--R)}
+.cal-h{font-family:var(--F);font-size:1.8rem;letter-spacing:.04em;margin-bottom:.3rem}
+.cal-s{font-family:var(--M);font-size:.56rem;letter-spacing:.18em;color:var(--W3);margin-bottom:2rem}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.5rem}
+.slot{border:1px solid rgba(240,235,227,.09);padding:.8rem;text-align:center;cursor:pointer;transition:all .22s}
+.slot:hover,.slot.on{border-color:var(--R);background:rgba(192,32,30,.09)}
+.slot-t{font-family:var(--M);font-size:.7rem;color:var(--W);letter-spacing:.08em}
+.slot-a{font-size:.6rem;color:var(--W3);margin-top:.25rem;font-family:var(--M)}
+.wy-bg{position:relative;overflow:hidden;background:var(--K3)}
+.wy-bg::before{content:'';position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=70');background-size:cover;background-position:center;filter:brightness(.07) saturate(.3)}
+.wy-bg>*{position:relative;z-index:1}
+.wy-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.pts{display:flex;flex-direction:column;gap:1.4rem}
+.pt{display:flex;gap:1rem;padding-bottom:1.4rem;border-bottom:1px solid rgba(240,235,227,.07)}
+.pt:last-child{border-bottom:none;padding-bottom:0}
+.pt-ic{width:34px;height:34px;background:rgba(192,32,30,.12);border:1px solid rgba(192,32,30,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pt-t h4{font-family:var(--F);font-size:1rem;letter-spacing:.05em;margin-bottom:.2rem}
+.pt-t p{color:var(--W2);font-size:.8rem;font-weight:300;line-height:1.65}
+.wy-visual{height:360px;display:flex;align-items:center;justify-content:center}
+.bp{width:240px;height:240px;border:1px solid rgba(192,32,30,.3);position:relative;display:flex;align-items:center;justify-content:center}
+.bp::before{content:'';position:absolute;top:18px;bottom:18px;left:18px;right:18px;border:1px dashed rgba(192,32,30,.22)}
+.bp-in{width:80px;height:80px;background:var(--R);display:flex;align-items:center;justify-content:center;font-family:var(--F);color:var(--W);font-size:1.6rem;letter-spacing:.1em}
+.bp-lh{position:absolute;left:-28px;right:-28px;top:50%;height:1px;background:rgba(192,32,30,.3)}
+.bp-lv{position:absolute;top:-28px;bottom:-28px;left:50%;width:1px;background:rgba(192,32,30,.3)}
+.bp-c{position:absolute;width:12px;height:12px;border-color:var(--R);border-style:solid;border-width:0}
+.bp-c.tl{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.bp-c.tr{top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
+.bp-c.bl{bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}
+.bp-c.br{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+/* TESTIMONIOS */
+.tm-bg{background:var(--K2);border-top:1px solid rgba(192,32,30,.1)}
+.tm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.tm-card{background:rgba(8,8,8,.8);border:1px solid rgba(192,32,30,.12);padding:2rem;position:relative;transition:border-color .3s}
+.tm-card:hover{border-color:rgba(192,32,30,.35)}
+.tm-card::before{content:'\201C';font-family:var(--F);font-size:5rem;color:var(--R);opacity:.25;position:absolute;top:.5rem;left:1.2rem;line-height:1}
+.tm-quote{color:var(--W2);font-size:.88rem;font-weight:300;line-height:1.85;margin-bottom:1.5rem;margin-top:1.8rem;font-style:italic}
+.tm-sep{width:30px;height:1px;background:var(--R);margin-bottom:1rem}
+.tm-name{font-family:var(--F);font-size:1rem;letter-spacing:.06em;color:var(--W);margin-bottom:.2rem}
+.tm-role{font-family:var(--M);font-size:.52rem;letter-spacing:.14em;color:var(--R);text-transform:uppercase}
+/* BLOG PREVIEW */
+.bl-bg{background:var(--K);border-top:1px solid rgba(192,32,30,.08)}
+.bl-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.bl-ver{font-family:var(--M);font-size:.62rem;letter-spacing:.2em;color:var(--R);text-decoration:none;text-transform:uppercase;border-bottom:1px solid rgba(192,32,30,.3);padding-bottom:.2rem;transition:border-color .2s}
+.bl-ver:hover{border-color:var(--R)}
+.bl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.bl-card{background:var(--K2);border:1px solid rgba(192,32,30,.12);padding:1.8rem;text-decoration:none;display:block;position:relative;overflow:hidden;transition:border-color .3s}
+.bl-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--R);transition:width .4s}
+.bl-card:hover{border-color:rgba(192,32,30,.35)}.bl-card:hover::after{width:100%}
+.bl-cat{font-family:var(--M);font-size:.5rem;letter-spacing:.2em;color:var(--R);text-transform:uppercase;margin-bottom:.7rem}
+.bl-title{font-family:var(--F);font-size:1.25rem;color:var(--W);line-height:1.1;margin-bottom:.7rem}
+.bl-desc{font-size:.8rem;color:var(--W2);font-weight:300;line-height:1.8;margin-bottom:1rem}
+.bl-meta{font-family:var(--M);font-size:.5rem;color:var(--W3);letter-spacing:.12em}
+.bl-link{color:var(--R);font-family:var(--M);font-size:.54rem;letter-spacing:.14em;margin-top:.8rem;display:block}
+/* CONTACTO */
+.ct-bg{background:var(--K)}
+.ct-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:start}
+.ct-l-p{color:var(--W2);font-weight:300;line-height:1.9;margin-bottom:2rem}
+.cd{display:flex;align-items:flex-start;gap:.9rem;margin-bottom:1.2rem}
+.cd-ic{color:var(--R);width:18px;text-align:center;margin-top:2px}
+.cd-tx{font-size:.86rem;color:var(--W2)}
+.cd-tx strong{color:var(--W);display:block;font-family:var(--M);font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.2rem}
+.verif{margin-top:2rem;padding:1.4rem;background:rgba(192,32,30,.05);border:1px solid rgba(192,32,30,.15)}
+.verif-h{font-family:var(--M);font-size:.56rem;letter-spacing:.2em;color:var(--R);margin-bottom:.6rem}
+.verif p{font-size:.78rem;color:var(--W2);line-height:1.8}
+.fw{background:var(--K2);border:1px solid rgba(192,32,30,.13);padding:2.5rem;position:relative}
+.fw::before{content:'';position:absolute;top:0;left:0;width:55px;height:2px;background:var(--R)}
+.fw-t{font-family:var(--F);font-size:1.6rem;letter-spacing:.05em;margin-bottom:.4rem}
+.fw-s{font-family:var(--M);color:var(--W3);font-size:.56rem;letter-spacing:.14em;margin-bottom:1.8rem}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.fd{margin-bottom:1.1rem}
+.fd label{display:block;font-family:var(--M);font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--W2);margin-bottom:.45rem}
+.fd input,.fd textarea,.fd select{width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(240,235,227,.09);color:var(--W);padding:.72rem .9rem;font-family:var(--B);font-size:.85rem;font-weight:300;outline:none;transition:border-color .2s;resize:none}
+.fd input::placeholder,.fd textarea::placeholder{color:var(--W3)}
+.fd input:focus,.fd textarea:focus,.fd select:focus{border-color:var(--R)}
+.fd select option{background:var(--K3)}
+.sub-btn{width:100%;background:var(--R);color:var(--W);border:none;padding:1.05rem;font-family:var(--M);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background .2s}
+.sub-btn:hover:not(:disabled){background:var(--Rl)}.sub-btn:disabled{opacity:.6;cursor:not-allowed}
+.fst{margin-top:.9rem;padding:.75rem .9rem;font-size:.82rem;display:none;line-height:1.6}
+.fst.ok{background:rgba(30,120,30,.1);border:1px solid rgba(30,180,30,.25);color:#6fdc6f;display:block}
+.fst.err{background:rgba(192,32,30,.08);border:1px solid rgba(192,32,30,.25);color:#f09595;display:block}
+.wa-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:450}
+.wa-pop{position:absolute;bottom:5rem;right:0;width:280px;background:#fff;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,.4);overflow:hidden;display:none;transform-origin:bottom right}
+.wa-pop.open{display:block;animation:waPop .25s cubic-bezier(.34,1.2,.64,1)}
+@keyframes waPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.wa-ph{background:#25D366;padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between}
+.wa-phl{display:flex;align-items:center;gap:.7rem}
+.wa-av{width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.wa-pn{color:#fff;font-weight:600;font-size:.9rem}
+.wa-ps{color:rgba(255,255,255,.75);font-size:.68rem}
+.wa-px{background:none;border:none;color:rgba(255,255,255,.8);cursor:pointer;font-size:1.1rem}
+.wa-pb{padding:1rem 1.2rem}
+.wa-msg{background:#f0f0f0;border-radius:10px 10px 10px 0;padding:.75rem 1rem;font-size:.84rem;color:#222;margin-bottom:1rem;line-height:1.5}
+.wa-link{display:block;width:100%;background:#25D366;color:#fff;text-align:center;padding:.8rem;border-radius:8px;font-weight:700;font-size:.82rem;text-decoration:none;transition:background .2s}
+.wa-link:hover{background:#1da851}
+.wa-btn-wrap{position:relative;display:inline-block}
+.wa-btn{background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:all .25s}
+.wa-btn:hover{transform:scale(1.1)}
+.wa-notif{position:absolute;top:-3px;right:-3px;width:18px;height:18px;background:var(--R);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#fff;font-weight:700}
+footer{background:var(--K2);border-top:1px solid rgba(192,32,30,.1);padding:2.5rem 3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fl{font-family:var(--F);font-size:1.5rem;letter-spacing:.1em}.fl span{color:var(--R)}
+.flinks{display:flex;gap:2rem}.flinks a{color:var(--W3);text-decoration:none;font-family:var(--M);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s;cursor:pointer}.flinks a:hover{color:var(--R)}
+.fc2{font-family:var(--M);color:var(--W3);font-size:.6rem}
+.es,.en{display:none}.es.on,.en.on{display:block}
+.esi,.eni{display:none}.esi.on,.eni.on{display:inline}
+@media(max-width:1100px){.hero{grid-template-columns:1fr}.hero-r{display:none}.hero-l{padding:8rem 2rem 5rem}.sv-layout{grid-template-columns:1fr}.sv-sticky{position:static}.ag-wrap,.ct-wrap,.wy-grid{grid-template-columns:1fr}.wy-visual{display:none}.tm-grid,.bl-grid{grid-template-columns:1fr}section.sec{padding:5rem 2rem}}
+@media(max-width:700px){nav{padding:.9rem 1.5rem}.nav-links{display:none}.pj-grid{grid-template-columns:1fr}.fr2,.slots{grid-template-columns:1fr}footer{flex-direction:column;text-align:center}.flinks{justify-content:center;flex-wrap:wrap}.tm-grid,.bl-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M7NRJ7L4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="scroll-bar" id="scrollBar"></div>
+
+<nav id="mainNav">
+  <div class="logo" onclick="window.scrollTo(0,0)">EBF<span>.</span><sub>SERVICIOS</sub></div>
+  <ul class="nav-links">
+    <li><a onclick="go('servicios')"><span class="esi on">Servicios</span><span class="eni">Services</span></a></li>
+    <li><a onclick="go('proyectos')"><span class="esi on">Proyectos</span><span class="eni">Projects</span></a></li>
+    <li><a onclick="go('agendar')"><span class="esi on">Agendar</span><span class="eni">Schedule</span></a></li>
+    <li><a onclick="go('contacto')"><span class="esi on">Contacto</span><span class="eni">Contact</span></a></li>
+    <li><a href="blog/">Blog</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lb on" onclick="setLang('es')">ES</button>
+      <button class="lb" onclick="setLang('en')">EN</button>
+    </div>
+    <a href="https://wa.me/56968010204?text=Hola%20EBF%2C%20consulta%20sobre%20proyecto%20BIM." target="_blank" rel="noopener" class="wa-nav">
+      <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-l">
+    <div class="eyebrow"><div class="ey-line"></div><span class="ey-txt"><span class="esi on">Arquitectura · BIM · Construcción · Chile</span><span class="eni">Architecture · BIM · Construction · Chile</span></span><div class="ey-dot"></div></div>
+    <h1 class="hero-h">
+      <span class="es on"><span class="d">PRECI</span><span class="r">SIÓN</span><br><span class="d">BIM</span><br>QUE CONS<span class="r">TRUYE</span></span>
+      <span class="en"><span class="d">BIM PRECI</span><span class="r">SION</span><br>THAT<span class="r"> BUILDS</span></span>
+    </h1>
+    <p class="hero-sub"><span class="es on">Modelado BIM LOD 400, coordinación multidisciplinaria y gestión de obras civiles, educativas, habitacionales y comerciales en Chile.</span><span class="en">LOD 400 BIM modeling, multidisciplinary coordination and project management across Chile.</span></p>
+    <div class="ctas">
+      <button class="btn-p" onclick="go('agendar')"><span class="esi on">AGENDAR REUNIÓN →</span><span class="eni">SCHEDULE MEETING →</span></button>
+      <button class="btn-s" onclick="go('proyectos')"><span class="esi on">VER PROYECTOS</span><span class="eni">VIEW PROJECTS</span></button>
+      <a class="btn-wa" href="https://wa.me/56968010204" target="_blank" rel="noopener"><svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
+    </div>
+    <div class="metrics">
+      <div class="met" style="padding-left:0"><span class="met-n" data-count="15">0</span><span class="met-l"><span class="esi on">Proyectos BIM</span><span class="eni">BIM Projects</span></span></div>
+      <div class="met"><span class="met-n" data-count="5">0</span><span class="met-l"><span class="esi on">Años exp.</span><span class="eni">Years exp.</span></span></div>
+      <div class="met"><span class="met-n" data-count="5">0</span><span class="met-l"><span class="esi on">Clientes top</span><span class="eni">Top clients</span></span></div>
+      <div class="met" style="border-right:none"><span class="met-n" style="font-size:1.9rem">LOD 400</span><span class="met-l"><span class="esi on">Precisión máx.</span><span class="eni">Max precision</span></span></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hero-r-bg"></div><div class="hero-grid"></div><div class="hero-fade"></div>
+    <div class="ch-wrap"><div class="ch">
+      <div class="ch-ring1"></div><div class="ch-ring2"></div><div class="ch-ring3"></div>
+      <div class="ch-h"></div><div class="ch-v"></div><div class="ch-dot"></div>
+      <div class="ch-corner tl"></div><div class="ch-corner tr"></div><div class="ch-corner bl"></div><div class="ch-corner br"></div>
+      <div class="ch-txt">BIM PRECISION · LOD 400</div>
+    </div></div>
+  </div>
+</section>
+
+<div class="ticker"><div class="tk-track">
+  <span class="tk-item">MODELADO BIM LOD 400</span><span style="color:rgba(240,235,227,.4);margin:0 .5rem"> · </span><span class="tk-item">COORDINACIÓN MULTIDISCIPLINARIA</span><span style="color:rgba(240,235,227,.4);margin:0 .5rem"> · </span><span class="tk-item">PRESUPUESTOS & CUBICACIONES</span><span style="color:rgba(240,235,227,.4);margin:0 .5rem"> · </span><span class="tk-item">GESTIÓN DE OBRA ITO</span><span style="color:rgba(240,235,227,.4);margin:0 .5rem"> · </span><span class="tk-item">AUTODESK A360 · REVIT · NAVISWORKS</span><span style="color:rgba(240,235,227,.4);margin:0 .5rem"> · </span><span class="tk-item">OBRAS CIVILES · EDUCACIÓN · HABITACIONAL · COMERCIAL</span><span style="color:rgba(240,235,227,.4);margin:0 .5rem"> · </span>
+  <span class="tk-item">MODELADO BIM LOD 400</span><span style="color:rgba(240,235,227,.4);margin:0 .5rem"> · </span><span class="tk-item">COORDINACIÓN MULTIDISCIPLINARIA</span><span style="color:rgba(240,235,227,.4);margin:0 .5rem"> · </span><span class="tk-item">PRESUPUESTOS & CUBICACIONES</span><span style="color:rgba(240,235,227,.4);margin:0 .5rem"> · </span><span class="tk-item">GESTIÓN DE OBRA ITO</span><span style="color:rgba(240,235,227,.4);margin:0 .5rem"> · </span><span class="tk-item">AUTODESK A360 · REVIT · NAVISWORKS</span><span style="color:rgba(240,235,227,.4);margin:0 .5rem"> · </span><span class="tk-item">OBRAS CIVILES · EDUCACIÓN · HABITACIONAL · COMERCIAL</span><span style="color:rgba(240,235,227,.4);margin:0 .5rem"> · </span>
+</div></div>
+
+<div class="cl-bg" id="clientes">
+  <div class="cl-title"><span class="es on">EMPRESAS QUE CONFÍAN EN EBF SERVICIOS</span><span class="en">COMPANIES THAT TRUST EBF SERVICIOS</span></div>
+  <div class="mq-wr"><div class="mq-track">
+    <img class="cl-img" src="https://i.postimg.cc/ZR1tbHTZ/Logo-Teyco.png" alt="Teyco" loading="lazy">
+    <img class="cl-img" src="https://i.postimg.cc/ZR9zz2zV/Logo-Rene-Lagos.jpg" alt="Rene Lagos Engineers" loading="lazy">
+    <img class="cl-img" src="https://i.postimg.cc/HLRPXLF9/Marthel.jpg" alt="Marthel" loading="lazy">
+    <img class="cl-img" src="https://i.postimg.cc/qM1w2R36/Giaretti.png" alt="Giaretti" loading="lazy">
+    <img class="cl-img" src="https://i.postimg.cc/DZKRpmp2/Copihues.jpg" alt="Copi&Hues" loading="lazy">
+    <img class="cl-img" src="https://i.postimg.cc/ZR1tbHTZ/Logo-Teyco.png" alt="Teyco" loading="lazy">
+    <img class="cl-img" src="https://i.postimg.cc/ZR9zz2zV/Logo-Rene-Lagos.jpg" alt="Rene Lagos Engineers" loading="lazy">
+    <img class="cl-img" src="https://i.postimg.cc/HLRPXLF9/Marthel.jpg" alt="Marthel" loading="lazy">
+    <img class="cl-img" src="https://i.postimg.cc/qM1w2R36/Giaretti.png" alt="Giaretti" loading="lazy">
+    <img class="cl-img" src="https://i.postimg.cc/DZKRpmp2/Copihues.jpg" alt="Copi&Hues" loading="lazy">
+  </div></div>
+</div>
+
+<section class="sec sv-bg" id="servicios">
+  <div class="sv-layout">
+    <div class="sv-sticky">
+      <div class="stag"><div class="stag-l"></div><span class="stag-t"><span class="esi on">Lo que hacemos</span><span class="eni">What we do</span></span></div>
+      <h2 class="sh"><span class="es on">SERVI<span class="r">CIOS</span></span><span class="en">OUR<br><span class="r">SERVICES</span></span></h2>
+      <p class="intro" style="margin-bottom:2rem"><span class="es on">Soluciones BIM completas desde el modelo digital hasta la entrega en obra.</span><span class="en">Complete BIM solutions from digital model to on-site delivery.</span></p>
+      <button class="btn-p" style="font-size:.72rem" onclick="go('proyectos')"><span class="esi on">VER PROYECTOS →</span><span class="eni">SEE PROJECTS →</span></button>
+    </div>
+    <div class="sv-grid">
+      <div class="sc"><span class="sc-n">— 01</span><div class="sc-t"><span class="es on">MODELADO BIM</span><span class="en">BIM MODELING</span></div><p class="sc-d"><span class="es on">Modelos LOD 300–400 con Revit para arquitectura, estructura e instalaciones MEP.</span><span class="en">LOD 300–400 models with Revit for architecture, structure and MEP.</span></p></div>
+      <div class="sc"><span class="sc-n">— 02</span><div class="sc-t"><span class="es on">COORDINACIÓN BIM</span><span class="en">BIM COORDINATION</span></div><p class="sc-d"><span class="es on">Informes técnicos por planta, nubes de interferencias y propuestas de mejora documentadas.</span><span class="en">Floor-by-floor technical reports, clash clouds and documented improvement proposals.</span></p></div>
+      <div class="sc"><span class="sc-n">— 03</span><div class="sc-t"><span class="es on">PRESUPUESTOS & CUBICACIONES</span><span class="en">BUDGETS & QUANTITIES</span></div><p class="sc-d"><span class="es on">APU, gastos generales y programación. Control de costos desde el modelo BIM.</span><span class="en">Unit price analysis, general expenses and scheduling from the BIM model.</span></p></div>
+      <div class="sc"><span class="sc-n">— 04</span><div class="sc-t"><span class="es on">GESTIÓN DE OBRA (ITO)</span><span class="en">CONSTRUCTION MGMT</span></div><p class="sc-d"><span class="es on">Supervisión técnica, administración de contratos y control de calidad en terreno.</span><span class="en">On-site technical supervision, contract administration and quality control.</span></p></div>
+      <div class="sc"><span class="sc-n">— 05</span><div class="sc-t"><span class="es on">OBRAS CIVILES E INFRAESTRUCTURA</span><span class="en">CIVIL & INFRASTRUCTURE</span></div><p class="sc-d"><span class="es on">Modelado de puentes, EDS y obras públicas. Georreferenciado desde Civil 3D.</span><span class="en">Modeling of bridges, service stations and public works. Georeferencing from Civil 3D.</span></p></div>
+      <div class="sc"><span class="sc-n">— 06</span><div class="sc-t"><span class="es on">VISUALIZACIÓN A360</span><span class="en">A360 VISUALIZATION</span></div><p class="sc-d"><span class="es on">Modelos navegables en Autodesk A360. Acceso en la nube para mandantes e inversionistas.</span><span class="en">Navigable models on Autodesk A360. Cloud access for clients and investors.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pj-bg" id="proyectos">
+  <div class="stag"><div class="stag-l"></div><span class="stag-t"><span class="esi on">Historial real de trabajos</span><span class="eni">Real work portfolio</span></span></div>
+  <h2 class="sh"><span class="es on">PROYEC<span class="r">TOS</span></span><span class="en">PROJ<span class="r">ECTS</span></span></h2>
+  <p class="intro"><span class="es on">Haz clic en el botón <strong style="color:#dc2626">rojo</strong> para abrir el modelo 3D navegable en Autodesk A360, o en <strong style="color:var(--W)">"Ver Servicio"</strong> para la descripción completa.</span><span class="en">Click the <strong style="color:#dc2626">red button</strong> to open the 3D model in Autodesk A360, or <strong style="color:var(--W)">"Ver Servicio"</strong> for the full description.</span></p>
+  <div class="pj-bar">
+    <button class="fb-f on" onclick="filterPJ(this,'all')"><span class="esi on">TODOS</span><span class="eni">ALL</span></button>
+    <button class="fb-f" onclick="filterPJ(this,'Obras Civiles')"><span class="esi on">OBRAS CIVILES</span><span class="eni">CIVIL</span></button>
+    <button class="fb-f" onclick="filterPJ(this,'Educativo')"><span class="esi on">EDUCATIVO</span><span class="eni">EDUCATION</span></button>
+    <button class="fb-f" onclick="filterPJ(this,'Habitacional')"><span class="esi on">HABITACIONAL</span><span class="eni">RESIDENTIAL</span></button>
+    <button class="fb-f" onclick="filterPJ(this,'Comercial')"><span class="esi on">COMERCIAL</span><span class="eni">COMMERCIAL</span></button>
+    <button class="fb-f" onclick="filterPJ(this,'Infraestructura')">INFRAESTRUCTURA</button>
+    <span class="pj-count" id="pjCount">15 proyectos</span>
+  </div>
+  <div class="pj-grid" id="pjGrid"></div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="sec tm-bg" id="testimonios">
+  <div class="stag"><div class="stag-l"></div><span class="stag-t"><span class="esi on">Lo que dicen nuestros clientes</span><span class="eni">What our clients say</span></span></div>
+  <h2 class="sh"><span class="es on">TESTI<span class="r">MONIOS</span></span><span class="en">CLIEN<span class="r">T REVIEWS</span></span></h2>
+  <div class="tm-grid">
+    <div class="tm-card">
+      <p class="tm-quote">"El equipo de EBF entregó el modelado BIM de los 13 puentes con un nivel de detalle LOD 400 que superó nuestras expectativas. Los plazos se cumplieron al día y la coordinación con Civil 3D fue impecable."</p>
+      <div class="tm-sep"></div>
+      <div class="tm-name">Ricardo Miranda</div>
+      <div class="tm-role">Jefe de Proyectos · Obras Públicas MOP</div>
+    </div>
+    <div class="tm-card">
+      <p class="tm-quote">"Los informes de coordinación BIM que entregó EBF para el edificio William Rebolledo fueron determinantes para reducir los re-trabajos en obra. Documentación clara, detallada y con propuestas de solución concretas."</p>
+      <div class="tm-sep"></div>
+      <div class="tm-name">Equipo René Lagos Engineers</div>
+      <div class="tm-role">Ingeniería Estructural · Santiago</div>
+    </div>
+    <div class="tm-card">
+      <p class="tm-quote">"Trabajamos con EBF en el modelado y presupuesto del Colegio Batuco. La capacidad de integrar arquitectura, estructura y especialidades en un único modelo federado nos ahorró semanas de revisiones."</p>
+      <div class="tm-sep"></div>
+      <div class="tm-name">Unidad de Infraestructura</div>
+      <div class="tm-role">MINEDUC · Región Metropolitana</div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG PREVIEW -->
+<section class="sec bl-bg" id="blog-preview">
+  <div class="bl-header">
+    <div>
+      <div class="stag"><div class="stag-l"></div><span class="stag-t">Blog BIM · EBF Servicios</span></div>
+      <h2 class="sh">ÚLTIMOS <span class="r">ARTÍCULOS</span></h2>
+    </div>
+    <a class="bl-ver" href="blog/">Ver todos los artículos →</a>
+  </div>
+  <div class="bl-grid">
+    <a class="bl-card" href="blog/coordinacion-bim-multidisciplinaria-obras-chile.html">
+      <div class="bl-cat">Coordinación BIM · Mayo 2026</div>
+      <div class="bl-title">Coordinación BIM Multidisciplinaria en Obras de Chile</div>
+      <div class="bl-desc">Clash detection, modelo federado, informes de interferencias y cómo EBF lo aplica en obras reales. Reduce hasta 30% los re-trabajos.</div>
+      <div class="bl-meta">9 min de lectura</div>
+      <span class="bl-link">Leer artículo →</span>
+    </a>
+    <a class="bl-card" href="blog/modelado-bim-chile-guia-completa.html">
+      <div class="bl-cat">Modelado BIM · Mayo 2026</div>
+      <div class="bl-title">Modelado BIM en Chile: Guía Completa LOD 100 al LOD 400</div>
+      <div class="bl-desc">Qué es BIM, niveles LOD 100 a LOD 400, beneficios para obras civiles, educativas y habitacionales, y cómo elegir especialistas en Santiago.</div>
+      <div class="bl-meta">8 min de lectura</div>
+      <span class="bl-link">Leer artículo →</span>
+    </a>
+    <a class="bl-card" href="blog/presupuesto-licitacion-obras-construccion-chile.html">
+      <div class="bl-cat">Presupuestos · Mayo 2026</div>
+      <div class="bl-title">Presupuesto de Licitación de Obras en Chile: Guía 2026</div>
+      <div class="bl-desc">Cubicaciones, APU, gastos generales, errores comunes y las ventajas del presupuesto BIM sobre el método tradicional.</div>
+      <div class="bl-meta">9 min de lectura</div>
+      <span class="bl-link">Leer artículo →</span>
+    </a>
+  </div>
+</section>
+
+<section class="sec ag-bg" id="agendar">
+  <div class="ag-wrap">
+    <div>
+      <div class="stag"><div class="stag-l"></div><span class="stag-t"><span class="esi on">Primera reunión sin costo</span><span class="eni">First meeting free</span></span></div>
+      <h2 class="sh"><span class="es on">AGENDA TU<br><span class="r">REUNIÓN</span></span><span class="en">SCHEDULE<br><span class="r">YOUR MEETING</span></span></h2>
+      <p class="intro" style="margin-bottom:1.5rem"><span class="es on">En 30 minutos evaluamos tu proyecto y presentamos una propuesta sin compromiso.</span><span class="en">In 30 minutes we evaluate your project and present a no-commitment proposal.</span></p>
+      <div class="ag-feats">
+        <div class="ag-feat"><div class="ag-ic">📍</div><div><div class="ag-ft"><span class="es on">ONLINE O PRESENCIAL</span><span class="en">ONLINE OR IN-PERSON</span></div><div class="ag-fd"><span class="es on">Zoom, Teams o en nuestras oficinas en Santiago.</span><span class="en">Zoom, Teams or at our Santiago offices.</span></div></div></div>
+        <div class="ag-feat"><div class="ag-ic">⚡</div><div><div class="ag-ft"><span class="es on">EVALUACIÓN TÉCNICA EXPRESS</span><span class="en">EXPRESS TECHNICAL REVIEW</span></div><div class="ag-fd"><span class="es on">Analizamos tu proyecto con criterio BIM en la misma reunión.</span><span class="en">We analyze your project with BIM expertise in the same meeting.</span></div></div></div>
+        <div class="ag-feat"><div class="ag-ic">📋</div><div><div class="ag-ft"><span class="es on">PROPUESTA EN 48 HRS</span><span class="en">PROPOSAL IN 48 HRS</span></div><div class="ag-fd"><span class="es on">Cotización con alcances, plazos y honorarios claros.</span><span class="en">Quote with clear scopes, timelines and fees.</span></div></div></div>
+      </div>
+    </div>
+    <div class="cal-box">
+      <div class="cal-h"><span class="es on">SELECCIONA HORARIO</span><span class="en">SELECT A TIME</span></div>
+      <div class="cal-s"><span class="esi on">REUNIÓN GRATUITA · 30 MIN · BIM CONSULTING</span><span class="eni">FREE MEETING · 30 MIN · BIM CONSULTING</span></div>
+      <div class="slots" id="calSlots"></div>
+      <div class="fd"><label><span class="esi on">Nombre</span><span class="eni">Name</span></label><input type="text" id="calName" placeholder="Juan García"></div>
+      <div class="fd"><label>Email</label><input type="email" id="calEmail" placeholder="juan@empresa.com"></div>
+      <div class="fd" style="margin-bottom:1.2rem"><label><span class="esi on">Tipo de proyecto</span><span class="eni">Project type</span></label>
+        <select id="calType"><option value="">—</option><option>Modelado BIM</option><option>Coordinación BIM</option><option>Presupuesto & Cubicaciones</option><option>Gestión de Obra</option><option>Obra Civil / Infraestructura</option><option>Otro</option></select></div>
+      <div class="fd" style="margin-bottom:1.2rem"><label><span class="esi on">Cuéntanos tu proyecto (opcional)</span><span class="eni">Brief project description (optional)</span></label><textarea id="calMsg2" rows="2" placeholder="Ej: Edificio de 8 pisos, necesito modelado LOD 300..."></textarea></div>
+      <button class="sub-btn" onclick="bookMeeting()"><span class="esi on">CONFIRMAR REUNIÓN →</span><span class="eni">CONFIRM MEETING →</span></button>
+      <div id="calMsg" style="margin-top:.8rem;font-family:var(--M);font-size:.65rem;text-align:center;min-height:1.2rem"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wy-bg" id="nosotros">
+  <div class="wy-grid">
+    <div>
+      <div class="stag"><div class="stag-l"></div><span class="stag-t"><span class="esi on">Por qué elegirnos</span><span class="eni">Why choose us</span></span></div>
+      <h2 class="sh"><span class="es on">EBF EN<br><span class="r">NÚMEROS</span></span><span class="en">EBF BY<br><span class="r">NUMBERS</span></span></h2>
+      <div class="pts">
+        <div class="pt"><div class="pt-ic">▲</div><div class="pt-t"><h4><span class="es on">TECNOLOGÍA REVIT + A360</span><span class="en">REVIT + A360 TECHNOLOGY</span></h4><p><span class="es on">Revit, Navisworks y Autodesk A360 para modelos navegables en la nube en tiempo real.</span><span class="en">Revit, Navisworks and Autodesk A360 for real-time cloud-navigable models.</span></p></div></div>
+        <div class="pt"><div class="pt-ic">◈</div><div class="pt-t"><h4><span class="es on">EXPERIENCIA MULTISECTORIAL</span><span class="en">MULTISECTORAL EXPERIENCE</span></h4><p><span class="es on">Proyectos en obras civiles, educación, habitacional, comercial e infraestructura pública.</span><span class="en">Projects across civil, education, residential, commercial and public infrastructure.</span></p></div></div>
+        <div class="pt"><div class="pt-ic">◉</div><div class="pt-t"><h4><span class="es on">TRANSPARENCIA TOTAL</span><span class="en">TOTAL TRANSPARENCY</span></h4><p><span class="es on">Reportes periódicos y comunicación directa sin intermediarios durante todo el proyecto.</span><span class="en">Periodic reports and direct communication without intermediaries throughout the project.</span></p></div></div>
+        <div class="pt"><div class="pt-ic">◇</div><div class="pt-t"><h4><span class="es on">COMPROMETIDOS CON EL PLAZO</span><span class="en">ON-TIME DELIVERY</span></h4><p><span class="es on">Track record de entregas a tiempo en proyectos públicos y privados de alta complejidad.</span><span class="en">Track record of on-time deliveries in high-complexity public and private projects.</span></p></div></div>
+      </div>
+    </div>
+    <div class="wy-visual"><div class="bp"><div class="bp-lh"></div><div class="bp-lv"></div><div class="bp-c tl"></div><div class="bp-c tr"></div><div class="bp-c bl"></div><div class="bp-c br"></div><div class="bp-in">EBF</div></div></div>
+  </div>
+</section>
+
+<section class="sec ct-bg" id="contacto">
+  <div class="ct-wrap">
+    <div>
+      <div class="stag"><div class="stag-l"></div><span class="stag-t"><span class="esi on">Escríbenos</span><span class="eni">Get in touch</span></span></div>
+      <h2 class="sh"><span class="es on">¿TIENES UN<br><span class="r">PROYECTO</span>?</span><span class="en">GOT A<br><span class="r">PROJECT</span>?</span></h2>
+      <p class="ct-l-p"><span class="es on">Déjanos tus datos y te respondemos en menos de 24 horas. La primera consulta siempre es sin costo.</span><span class="en">Leave your details and we'll respond in under 24 hours. First consultation always free.</span></p>
+      <div class="cd"><span class="cd-ic">✉</span><div class="cd-tx"><strong>Email</strong>contacto@ebfservicios.cl</div></div>
+      <div class="cd"><span class="cd-ic">📱</span><div class="cd-tx"><strong>WhatsApp</strong>+56 9 6801 0204</div></div>
+      <div class="cd"><span class="cd-ic">📍</span><div class="cd-tx"><strong><span class="esi on">Dirección</span><span class="eni">Address</span></strong>Dr. Lucas Sierra 2807, Dpto 420, Quinta Normal, Santiago</div></div>
+      <div class="verif"><div class="verif-h">✓ FORMULARIO CONECTADO · GOOGLE SHEETS EN TIEMPO REAL</div><p><span class="es on">Cada envío registra nombre, correo, teléfono, servicio, consulta y fecha automáticamente.</span><span class="en">Each submission automatically records name, email, phone, service, inquiry and date.</span></p></div>
+    </div>
+    <div class="fw">
+      <div class="fw-t"><span class="es on">SOLICITAR CONSULTA</span><span class="en">REQUEST CONSULTATION</span></div>
+      <div class="fw-s"><span class="esi on">RESPUESTA EN 24 HRS · PRIMERA REUNIÓN SIN COSTO</span><span class="eni">24HR RESPONSE · FIRST MEETING FREE</span></div>
+      <div class="fr2">
+        <div class="fd"><label><span class="esi on">Nombre *</span><span class="eni">Name *</span></label><input type="text" id="fn" placeholder="Juan García"></div>
+        <div class="fd"><label>Email *</label><input type="email" id="fe" placeholder="juan@empresa.com"></div>
+      </div>
+      <div class="fr2">
+        <div class="fd"><label><span class="esi on">Teléfono</span><span class="eni">Phone</span></label><input type="tel" id="fp" placeholder="+56 9..."></div>
+        <div class="fd"><label><span class="esi on">Servicio *</span><span class="eni">Service *</span></label>
+          <select id="fv"><option value="">—</option><option>Modelado BIM</option><option>Coordinación BIM</option><option>Presupuesto & Cubicaciones</option><option>Gestión de Obra (ITO)</option><option>Infraestructura & Civil</option><option>Visualización A360</option><option>Otro</option></select></div>
+      </div>
+      <div class="fd"><label><span class="esi on">Descripción del proyecto *</span><span class="eni">Project description *</span></label><textarea id="fm" rows="4" placeholder="Cuéntanos sobre tu proyecto..."></textarea></div>
+      <button class="sub-btn" id="sbtn" onclick="sendForm()"><span class="esi on">ENVIAR CONSULTA →</span><span class="eni">SEND INQUIRY →</span></button>
+      <div class="fst" id="fst"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">EBF<span>.</span> SERVICIOS</div>
+  <div class="flinks">
+    <a onclick="go('servicios')"><span class="esi on">Servicios</span><span class="eni">Services</span></a>
+    <a onclick="go('proyectos')"><span class="esi on">Proyectos</span><span class="eni">Projects</span></a>
+    <a onclick="go('agendar')"><span class="esi on">Agendar</span><span class="eni">Schedule</span></a>
+    <a onclick="go('contacto')"><span class="esi on">Contacto</span><span class="eni">Contact</span></a>
+    <a href="blog/">Blog</a>
+  </div>
+  <div class="fc2">© 2026 EBF SERVICIOS · SANTIAGO, CHILE</div>
+</footer>
+
+<div class="wa-float">
+  <div class="wa-pop" id="waPop">
+    <div class="wa-ph"><div class="wa-phl"><div class="wa-av">🏗️</div><div><div class="wa-pn">EBF Servicios</div><div class="wa-ps"><span class="esi on">Arquitectura & BIM</span><span class="eni">Architecture & BIM</span></div></div></div><button class="wa-px" onclick="toggleWA()">✕</button></div>
+    <div class="wa-pb"><div class="wa-msg"><span class="es on">¡Hola! 👋 ¿Tienes un proyecto? Primera consulta <strong>100% gratuita</strong>.</span><span class="en">Hello! 👋 Got a project? First consultation <strong>100% free</strong>.</span></div><a class="wa-link" href="https://wa.me/56968010204?text=Hola%20EBF%2C%20consulta%20proyecto%20BIM." target="_blank" rel="noopener"><span class="esi on">💬 Iniciar chat en WhatsApp</span><span class="eni">💬 Start WhatsApp chat</span></a></div>
+  </div>
+  <div class="wa-btn-wrap">
+    <button class="wa-btn" onclick="toggleWA()"><svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></button>
+    <div class="wa-notif">1</div>
+  </div>
+</div>
+
+<script>
+const SCRIPT='https://script.google.com/macros/s/AKfycbw4CXSjTRlXAQOm8lNJMuuCGxbJ1Uqq2fRMlJS5dSqriyFNM-LV4laLdBxXT9EUvIRM/exec';
+const N8N='https://edbascunan.app.n8n.cloud/webhook/ebf-contacto';
+const PJS=[
+  {cat:'Obras Civiles',title:'Urbanización Antupiren',description:'Elaboración de presupuesto objetivo, cubicaciones, cotizaciones, programación de obra y control de recursos. Jefe de Oficina Técnica.',images:['https://i.postimg.cc/jqXrHYr3/Antu1.png','https://i.postimg.cc/XYTMjVwq/Antu2.png','https://i.postimg.cc/J7cPt1W0/Antu3.png'],a360Link:'default',serviceDescription:'Servicios integrales de gestión de proyectos:\n\n• Cubicaciones detalladas de materiales\n• Cotizaciones y Análisis de Precios Unitarios\n• Elaboración de presupuestos\n• Análisis de gastos generales\n• Programación, Control y seguimiento de obra',services:['Cubicaciones','Presupuestos'],client:'Constructora Antupiren',date:'2023',location:'Santiago, Chile'},
+  {cat:'Obras Civiles',title:'Urbanización El Peñón M6',description:'Elaboración de presupuesto objetivo, cubicaciones, cotizaciones, programación de obra y control de recursos.',images:['https://i.postimg.cc/Jhc6BJyy/M61.png','https://i.postimg.cc/brM3j955/M62.png','https://i.postimg.cc/jqk8NRjh/M63.png'],a360Link:'default',serviceDescription:'Servicios integrales de gestión de proyectos:\n\n• Cubicaciones detalladas de materiales\n• Cotizaciones y Análisis de Precios Unitarios\n• Elaboración de presupuestos\n• Análisis de gastos generales\n• Programación, Control y seguimiento de obra',services:['Cubicaciones','Presupuestos'],client:'Constructora El Peñón',date:'2023',location:'Santiago, Chile'},
+  {cat:'Obras Civiles',title:'Modelado de Puentes — 13 Proyectos Públicos',description:'Modelado de 13 puentes con Revit: Puente El Molino, Puente el Mañio, Puente Huinilhue, Puente Diezmo, Puente el Estero, entre otros.',images:['https://i.postimg.cc/yY3z3Q7k/f2d0d9c513bcd637987c600c1d69cf17.png','https://i.postimg.cc/ZKBpsMk8/1DF4278A-5275-44DA-B8B6-AC26639DCD5A.png','https://i.postimg.cc/hPdQ1QxM/E1BECA34-63E5-4BC8-87BC-00243F36DE98.png','https://i.postimg.cc/yxwtTK7W/4ac355fe60e4a62b0c686c1ca728027e.png'],a360Link:'https://a360.co/3RsZj2B',serviceDescription:'Modelado estructural de obras viales:\n\n• Modelado 3D de puentes en Revit\n• Georreferenciado desde Civil 3D\n• Coordinación de especialidades\n• Documentación técnica completa',services:['Modelo 3D','Coordinación BIM'],client:'Ricardo Miranda',date:'2024',location:'Santiago, Chile'},
+  {cat:'Educativo',title:'Colegio Batuco',description:'Estudio completo del proyecto utilizando herramientas BIM.',images:['https://i.postimg.cc/6qbLLK9H/1-Colegio-Batuco.jpg','https://i.postimg.cc/Y2d3w611/1-Colegio-Batuco2.jpg','https://i.postimg.cc/MHpmQH8M/1-Colegio-Batuco3.jpg'],a360Link:'https://a360.co/431MdOV',serviceDescription:'Estudio BIM completo:\n\n• Modelado arquitectónico y estructural\n• Coordinación de especialidades\n• Detección de interferencias\n• Documentación técnica completa',services:['Modelo 3D','Coordinación BIM'],client:'MINEDUC',date:'2023',location:'Batuco, Chile'},
+  {cat:'Educativo',title:'Jardín Infantil Ángel de la Guarda',description:'Modelado estructural y estudio completo con tecnología BIM.',images:['https://i.postimg.cc/FRMhfdSG/1-Jardin-Infantil-Angel-de-la-Guarda.jpg'],a360Link:'https://a360.co/44wyWAl',serviceDescription:'Estudio BIM completo:\n\n• Modelado estructural\n• Coordinación de especialidades\n• Detección de interferencias\n• Documentación técnica',services:['Modelo 3D','Coordinación BIM'],client:'JUNJI',date:'2023',location:'Santiago, Chile'},
+  {cat:'Educativo',title:'Ampliación Colegio Trewhellas Media',description:'Modelado de estructura metálica y coordinación BIM para enseñanza media.',images:['https://i.postimg.cc/mDzb2NPt/2-Ampliaci-n-EEMM-Trewhellas.jpg'],a360Link:'https://a360.co/4m2wYxT',serviceDescription:'Modelado estructural metálico:\n\n• Modelado en Revit\n• Coordinación BIM\n• Detección de interferencias\n• Documentación técnica',services:['Modelo 3D','Coordinación BIM'],client:'Colegio Trewhellas',date:'2023',location:'Santiago, Chile'},
+  {cat:'Educativo',title:'Ampliación Colegio Trewhellas Básica',description:'Modelado de arquitectura y presupuesto para factibilidad de construcción.',images:['https://i.postimg.cc/DZdxfk2S/25531A0A-E9FD-4827-B814-9ABF9EC798AD.png','https://i.postimg.cc/1XvM6GVP/AF3E9E0D-5491-453E-9A9C-137907EC7871.png'],a360Link:'https://a360.co/42XEDEU',serviceDescription:'Modelado y factibilidad:\n\n• Modelado de Arquitectura y Estructura\n• Estimación UF de servicios\n• Cubicaciones y presupuesto\n• Programación de obra',services:['Modelo 3D','Presupuesto'],client:'Colegio Trewhellas',date:'2023',location:'Santiago, Chile'},
+  {cat:'Educativo',title:'Colegio El Huinganal',description:'Modelado estructural y estudio completo con tecnología BIM.',images:['https://i.postimg.cc/gc4gb5B1/BF285263-3852-41F3-9EAD-AB8FD2D01DC4.png','https://i.postimg.cc/fyHC7t9M/7FBF68C0-8684-48B2-A46A-687B68554F07.png','https://i.postimg.cc/tCT2q5KJ/E13A9F2A-4BBE-4D48-9817-59FF49FADBF4.png'],a360Link:'https://a360.co/3RX3LXt',serviceDescription:'Estudio BIM completo:\n\n• Modelado estructural\n• Coordinación de especialidades\n• Detección de interferencias\n• Documentación técnica',services:['Modelo 3D','Coordinación BIM'],client:'Privado',date:'2023',location:'Santiago, Chile'},
+  {cat:'Habitacional',title:'Edificio William Rebolledo & Av. Ossa',description:'Coordinación de proyecto e informes de coordinación BIM multidisciplinaria.',images:['https://i.postimg.cc/5ykG4kp5/BFE68517-BB80-42EA-90D2-134A251A20AE.png','https://i.postimg.cc/qBmWxz0t/C620BF14-C8BC-459A-877E-4B9BA31B4066.png','https://i.postimg.cc/7Lwvcq02/fed8360a77a4aa7c20e68eec1a58c144.png','https://i.postimg.cc/hPc5c2hk/aa5d9b27b7865f7f43528173d2dd42a9.png'],a360Link:'default',serviceDescription:'Coordinación BIM e informes:\n\n• Coordinación de modelos 3D\n• Detección de interferencias por planta\n• Problemas normativos técnicos\n• Informes con plantas, vistas 3D, secciones y nubes\n• Correcciones y propuestas de mejora',services:['Modelo 3D','Coordinación BIM'],client:'Rene Lagos Engineers',date:'2024',location:'Santiago, Chile'},
+  {cat:'Habitacional',title:'Proyecto Habitacional Privado 1',description:'Modelado de Arquitectura, estructuras e infraestructura de loteo para visualización de mandante.',images:['https://i.postimg.cc/BnZL9Yk7/188F48D0-13DA-4CC0-A8A5-09573CE2323B.png','https://i.postimg.cc/HkSJp0CY/8CFF20C6-DABF-443E-84A0-9F464555DF9D.png','https://i.postimg.cc/RhSXNsFX/Lote_50.jpg','https://i.postimg.cc/yYqNx5XB/Lote-52-Arq.jpg'],a360Link:'https://a360.co/4dhf5aU',serviceDescription:'Modelado integral + presupuesto:\n\n• Modelado de Arquitectura y Estructura\n• Infraestructura de loteo\n• Elaboración de presupuesto\n• Programación de obra',services:['Modelo 3D','Presupuesto'],client:'Privado',date:'2023',location:'Santiago, Chile'},
+  {cat:'Habitacional',title:'Proyecto Habitacional Privado 2',description:'Modelado de Arquitectura, estructura y presupuesto para vivienda unifamiliar en ladrillo.',images:['https://i.postimg.cc/XJ38nxHg/Vivienda-en-Ladrillo.jpg'],a360Link:'https://a360.co/42TBN5j',serviceDescription:'Modelado + presupuesto:\n\n• Modelado de Arquitectura y Estructura\n• Elaboración de presupuesto\n• Programación de obra',services:['Modelo 3D','Presupuesto'],client:'Privado',date:'2023',location:'Santiago, Chile'},
+  {cat:'Comercial',title:'Stripcenter',description:'Modelado de Arquitectura, estructura y presupuesto para proyecto comercial tipo Stripcenter.',images:['https://i.postimg.cc/2Sr8FZKK/Supermercado-Santa-Isabel.jpg'],a360Link:'https://a360.co/44z9sm4',serviceDescription:'Modelado + presupuesto comercial:\n\n• Modelado de Arquitectura y Estructura\n• Elaboración de presupuesto\n• Programación de obra',services:['Modelo 3D','Presupuesto'],client:'Privado',date:'2023',location:'Santiago, Chile'},
+  {cat:'Comercial',title:'Clínica Veterinaria UST',description:'Estudio completo y modelado estructural utilizando tecnología BIM.',images:['https://i.postimg.cc/jSRNqdwX/F3944182-1C67-496D-AE41-CD1F09DC0E2C.png','https://i.postimg.cc/8k4ZqSK3/D5FA9B0C-49F9-4CE8-9E93-2BBBBB1A2A21.png','https://i.postimg.cc/D01n1vdh/1-Clinica-Veteriaria-UST-EST.jpg','https://i.postimg.cc/KcTZ6fXW/2-Clinica-Veteriaria-UST-EST-ENF.jpg'],a360Link:'https://a360.co/3F30QcX',serviceDescription:'Estudio BIM completo:\n\n• Modelado estructural\n• Coordinación de especialidades\n• Detección de interferencias\n• Documentación técnica',services:['Modelo 3D','Coordinación BIM'],client:'Universidad Santo Tomás',date:'2023',location:'Santiago, Chile'},
+  {cat:'Infraestructura',title:'Proyectos Electroterminales',description:'Estudios de presupuestos y planificación para infraestructura eléctrica de alta complejidad.',images:['https://i.postimg.cc/g0TG7Nbh/D24612FB-8079-4495-96D3-2F45DD42FE32.png','https://i.postimg.cc/J4MCP9Hg/5179D72D-945F-46CE-923F-A1EAE79AE219.png'],a360Link:'default',serviceDescription:'Servicios en infraestructura eléctrica:\n\n• Estudios de factibilidad\n• Presupuestos detallados\n• Planificación de obras\n• Gestión de recursos y proveedores',services:['Presupuestos'],client:'RED Metropolitana',date:'2023',location:'Santiago, Chile'},
+  {cat:'Infraestructura',title:'Estaciones de Servicio',description:'Modelado BIM completo de arquitectura, sanitario, piping, climatización y eléctrico.',images:['https://i.postimg.cc/fRs73fFY/382FA938-119F-4131-8675-94071B0EDC70.png','https://i.postimg.cc/3xVSnFSx/6FB00799-4BDD-4A94-A538-EB4C46B2A675.png','https://i.postimg.cc/3JC3RwxC/1-EDS-Arq.jpg','https://i.postimg.cc/qMdk4K4v/1-EDS-EST1.jpg','https://i.postimg.cc/rpzTQCCQ/2-EDS-SANITARIOS.jpg','https://i.postimg.cc/2SkrBfqp/3-PIPING.jpg'],a360Link:'https://a360.co/438pQHx',serviceDescription:'Modelado BIM completo:\n\n• Arquitectura, sanitario, piping\n• Climatización y eléctrico\n• Coordinación de especialidades\n• Detección de interferencias',services:['Modelo 3D','Coordinación BIM'],client:'Varios',date:'2023',location:'Chile'},
+];
+
+let LANG='es', CUR_F='all', SEL_SLOT=null, SEL_SLOT_LABEL=null, ACTIVE_PJ=null, ACTIVE_MODE='info';
+const ST={};
+function getState(i){if(!ST[i])ST[i]={currentSlide:0};return ST[i];}
+function filterPJ(btn,cat){CUR_F=cat;document.querySelectorAll('.fb-f').forEach(b=>b.classList.remove('on'));btn.classList.add('on');ACTIVE_PJ=null;renderPJ();}
+function buildPanel(ap){
+  const show3d=ACTIVE_MODE==='3d'&&ap.a360Link&&ap.a360Link!=='default';
+  const toggleLabel=show3d?'Ver Descripción':'Ver Modelo 3D';
+  const toggleMode=show3d?'info':'3d';
+  const has3d=ap.a360Link&&ap.a360Link!=='default';
+  let viewer;
+  if(show3d){viewer='<div class="pj-panel-viewer"><iframe src="'+ap.a360Link+'" allow="fullscreen;accelerometer;autoplay;camera;gyroscope;microphone;xr-spatial-tracking" allowfullscreen sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>';}
+  else{const extraBtn=has3d?'<button class="btn-3d" onclick="openPanel('+ACTIVE_PJ+',\'3d\',event)" style="margin-top:.5rem">Ver Modelo 3D en A360</button>':'';viewer='<div class="pj-panel-viewer"><div class="pj-panel-no3d"><p style="font-size:2.5rem">📋</p><p>'+(ap.serviceDescription||ap.description)+'</p>'+extraBtn+'</div></div>';}
+  const toggleBtn=has3d?'<button class="btn-3d" onclick="openPanel('+ACTIVE_PJ+',\''+toggleMode+'\',event)">'+toggleLabel+'</button>':'';
+  return '<div class="pj-panel open"><div class="pj-panel-inner"><div class="pj-panel-info"><div class="pj-panel-cat">'+ap.cat+' · '+ap.date+' · '+ap.location+'</div><div class="pj-panel-title">'+ap.title+'</div><div class="pj-panel-desc">'+(ap.serviceDescription||ap.description)+'</div><div class="pj-panel-tags">'+ap.services.map(function(s){return'<span class="pcard-tag">'+s+'</span>';}).join('')+'</div><div class="pj-panel-meta"><span><strong>Cliente:</strong> '+ap.client+'</span></div><div class="pj-panel-btns">'+toggleBtn+'<button class="pj-panel-close" onclick="closePanel(event)">✕ Cerrar</button></div></div>'+viewer+'</div></div>';
+}
+function renderPJnew(){
+  const g=document.getElementById('pjGrid');
+  const list=CUR_F==='all'?PJS:PJS.filter(function(p){return p.cat===CUR_F;});
+  document.getElementById('pjCount').textContent=list.length+' '+(LANG==='es'?'proyectos':'projects');
+  const cols=window.innerWidth>1100?3:window.innerWidth>600?2:1;
+  let out='';
+  list.forEach(function(p,li){
+    const gi=PJS.indexOf(p);
+    const st=getState(gi);
+    const has3d=p.a360Link&&p.a360Link!=='default';
+    const isAct=ACTIVE_PJ===gi;
+    const imgs=p.images.map(function(img,n){return'<div class="pcard-img '+(n===st.currentSlide?'active':'inactive')+'"><img src="'+img.trim()+'" alt="'+p.title+'" loading="lazy" onerror="this.parentElement.style.background=\'#f3f4f6\'"></div>';}).join('');
+    const nav=p.images.length>1?'<div class="pcard-nav"><button class="pcard-nav-btn" onclick="prevSlide('+gi+',event)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><button class="pcard-nav-btn" onclick="nextSlide('+gi+',event)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button></div>':'';
+    const tags=p.services.map(function(s){return'<span class="pcard-tag">'+s+'</span>';}).join('');
+    const btns=has3d?'<div class="pcard-btns"><button class="btn-info" onclick="openPanel('+gi+',\'info\',event)">Ver Servicio</button><button class="btn-3d" onclick="openPanel('+gi+',\'3d\',event)">Ver Modelo 3D</button></div>':'<div class="pcard-btns"><button class="btn-info" onclick="openPanel('+gi+',\'info\',event)">Ver Servicio</button></div>';
+    out+='<div class="pcard '+(isAct?'active-card':'')+'" id="pc-'+gi+'"><div class="pcard-front"><div class="pcard-imgs">'+imgs+nav+'</div><div class="pcard-info"><div class="pcard-title">'+p.title+'</div><div class="pcard-desc">'+p.description+'</div><div class="pcard-tags">'+tags+'</div><div class="pcard-details"><span><strong>Cliente:</strong> '+p.client+'</span><span><strong>Fecha:</strong> '+p.date+'</span><span><strong>Ubicación:</strong> '+p.location+'</span></div></div>'+btns+'</div></div>';
+    const isEndOfRow=(li+1)%cols===0||li===list.length-1;
+    if(isEndOfRow&&ACTIVE_PJ!==null){const rowStart=Math.floor(li/cols)*cols;const rowItems=list.slice(rowStart,li+1);const actInRow=rowItems.some(function(rp){return PJS.indexOf(rp)===ACTIVE_PJ;});if(actInRow)out+=buildPanel(PJS[ACTIVE_PJ]);}
+  });
+  g.innerHTML=out;
+  if(ACTIVE_PJ!==null){setTimeout(function(){var el=document.querySelector('.pj-panel.open');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});},150);}
+}
+function openPanel(i,mode,e){if(e)e.stopPropagation();if(ACTIVE_PJ===i&&ACTIVE_MODE===mode){closePanel(e);return;}ACTIVE_PJ=i;ACTIVE_MODE=mode;renderPJnew();}
+function closePanel(e){if(e)e.stopPropagation();ACTIVE_PJ=null;renderPJnew();}
+function renderPJ(){renderPJnew();}
+function nextSlide(i,e){e&&e.stopPropagation();const s=getState(i);s.currentSlide=(s.currentSlide+1)%PJS[i].images.length;renderPJnew();}
+function prevSlide(i,e){e&&e.stopPropagation();const s=getState(i);s.currentSlide=(s.currentSlide-1+PJS[i].images.length)%PJS[i].images.length;renderPJnew();}
+function renderSlots(){
+  var c=document.getElementById('calSlots');if(!c)return;
+  var slots=[];var now=new Date();var minTime=new Date(now.getTime()+24*60*60*1000);
+  for(var week=0;week<8;week++){[2,5].forEach(function(dow){var base=new Date(now);var diff=dow-base.getDay();if(diff<=0)diff+=7;base.setDate(base.getDate()+diff+week*7);base.setHours(0,0,0,0);for(var h=11;h<17;h++){[0,30].forEach(function(m){var s=new Date(base);s.setHours(h,m,0,0);if(s<=minTime)return;var dd=String(s.getDate()).padStart(2,'0');var mm=String(s.getMonth()+1).padStart(2,'0');var hh=String(h).padStart(2,'0');var mn=String(m).padStart(2,'0');var dayLabel=dow===2?'Martes':'Viernes';slots.push({label:dayLabel+' '+dd+'/'+mm,time:hh+':'+mn,iso:s.toISOString()});});}});}
+  if(!slots.length){c.innerHTML='<p style="color:#888;font-size:.7rem;grid-column:1/-1;text-align:center">Sin horarios disponibles.</p>';return;}
+  c.innerHTML='';
+  slots.slice(0,8).forEach(function(s){var el=document.createElement('div');el.className='slot';el.innerHTML='<div class="slot-t">'+s.label+'<br>'+s.time+'</div><div class="slot-a">✓ Disponible</div>';el.onclick=function(){document.querySelectorAll('.slot').forEach(function(x){x.classList.remove('on');});el.classList.add('on');SEL_SLOT=s.iso;SEL_SLOT_LABEL=s.label+' '+s.time;};c.appendChild(el);});
+}
+async function postData(url,data){
+  const body=JSON.stringify(data);
+  // Para Google Apps Script: GET con ?data=... (no requiere CORS preflight)
+  if(url.includes('script.google.com')){
+    try{
+      const qs='?data='+encodeURIComponent(body);
+      await fetch(url+qs,{method:'GET',mode:'no-cors'});
+      return true;
+    }catch(e){}
+  }
+  // Para n8n y otros: POST no-cors con text/plain (sin preflight)
+  try{
+    await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:body});
+    return true;
+  }catch(e){}
+  return false;
+}
+async function bookMeeting(){
+  var n=document.getElementById('calName').value.trim();var em=document.getElementById('calEmail').value.trim();var t=document.getElementById('calType').value;var msg=document.getElementById('calMsg');var es=LANG==='es';
+  if(!n||!em||!SEL_SLOT||!t){msg.style.color='#dc2626';msg.textContent='⚠ '+(es?'Selecciona horario y completa tus datos.':'Select a slot and fill your details.');return;}
+  msg.style.color='#888';msg.textContent=es?'Enviando...':'Sending...';
+  await postData('https://edbascunan.app.n8n.cloud/webhook/ebf-agenda-reserva',{nombre:n,correo:em,servicio:t,horario:SEL_SLOT,horario_label:SEL_SLOT_LABEL,fecha:new Date().toLocaleString('es-CL')});
+  msg.style.color='#16a34a';msg.textContent='✓ '+(es?'¡Reunión agendada! Te confirmamos en menos de 1 hora.':'Meeting booked! We confirm within 1 hour.');
+  document.getElementById('calName').value='';document.getElementById('calEmail').value='';document.getElementById('calType').value='';if(document.getElementById('calMsg2'))document.getElementById('calMsg2').value='';
+  SEL_SLOT=null;SEL_SLOT_LABEL=null;document.querySelectorAll('.slot').forEach(function(s){s.classList.remove('on');});renderSlots();
+}
+async function sendForm(){
+  const n=document.getElementById('fn').value.trim(),em=document.getElementById('fe').value.trim(),ph=document.getElementById('fp').value.trim(),sv=document.getElementById('fv').value,msg=document.getElementById('fm').value.trim();
+  const st=document.getElementById('fst'),btn=document.getElementById('sbtn'),es=LANG==='es';
+  if(!n||!em||!msg||!sv){st.className='fst err';st.textContent='⚠ '+(es?'Completa todos los campos marcados con *.':'Fill all required fields.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){st.className='fst err';st.textContent='⚠ '+(es?'Correo electrónico inválido.':'Invalid email address.');return;}
+  btn.disabled=true;btn.innerHTML=es?'ENVIANDO...':'SENDING...';st.className='fst';st.style.display='none';
+  const payload={nombre:n,correo:em,telefono:ph||'No indicado',servicio:sv,consulta:msg,fecha:new Date().toLocaleString('es-CL',{timeZone:'America/Santiago'})};
+  await Promise.allSettled([postData(SCRIPT,payload),postData(N8N,payload)]);
+  st.className='fst ok';st.innerHTML='✓ '+(es?'<strong>¡Consulta enviada!</strong> Te contactamos en menos de 24 hrs.':'<strong>Inquiry sent!</strong> We will contact you within 24 hours.');
+  ['fn','fe','fp','fm'].forEach(id=>document.getElementById(id).value='');document.getElementById('fv').value='';
+  btn.disabled=false;btn.innerHTML=es?'ENVIAR CONSULTA →':'SEND INQUIRY →';
+}
+function toggleWA(){const p=document.getElementById('waPop');p.classList.toggle('open');if(p.classList.contains('open'))document.querySelector('.wa-notif').style.display='none';}
+function animCounters(){document.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count;let c=0;const iv=setInterval(()=>{c=Math.min(c+1,t);el.textContent=c+(c===t?'+':'');if(c>=t)clearInterval(iv);},50);});}
+function setLang(l){LANG=l;document.querySelectorAll('.es,.en').forEach(e=>e.classList.toggle('on',e.classList.contains(l)));document.querySelectorAll('.esi,.eni').forEach(e=>e.classList.toggle('on',e.classList.contains(l+'i')));document.querySelectorAll('.lb').forEach(b=>b.classList.toggle('on',b.textContent===l.toUpperCase()));renderPJnew();}
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+window.addEventListener('scroll',()=>document.getElementById('mainNav').classList.toggle('scrolled',scrollY>60));
+
+// Barra de progreso scroll
+window.addEventListener('scroll',()=>{
+  const el=document.getElementById('scrollBar');
+  if(!el)return;
+  const h=document.documentElement;
+  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  el.style.width=Math.min(pct,100)+'%';
+});
+new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)animCounters();});},{threshold:.5}).observe(document.querySelector('.metrics'));
+setLang('es');renderPJnew();renderSlots();
+</script>
+</body>
+</html>
