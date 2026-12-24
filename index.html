@@ -275,11 +275,13 @@ h2.sh .r{color:var(--R)}
 .pj-panel-btns .btn-wa:hover{background:#1ebe5b}
 .pj-panel-close:hover{background:#444}
 /* Proporción áurea φ=1.618 — el viewer es la parte larga del rectángulo dorado */
-.pj-panel-viewer{position:relative;background:#1a1a1a;overflow:hidden;min-height:680px;aspect-ratio:16/9.9}
+.pj-panel-viewer-column{display:flex;flex-direction:column;min-width:0;min-height:680px}
+.pj-panel-viewer{position:relative;background:#1a1a1a;overflow:hidden;min-height:680px;aspect-ratio:16/9.9;flex:1}
 .pj-panel-viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
 .pj-panel-viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:none;min-height:680px}
 .pj-panel-viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
-.pj-panel-viewer-link{position:absolute;top:1rem;right:1rem;z-index:1;background:#dc2626;color:#fff;padding:.65rem .9rem;border-radius:6px;text-decoration:none;font-size:.78rem;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pj-panel-viewer-actions{display:flex;justify-content:flex-end;align-items:center;padding:.65rem .8rem;background:#1a1a1a}
+.pj-panel-viewer-link{display:inline-flex;align-items:center;background:#dc2626;color:#fff;padding:.65rem .9rem;border-radius:6px;text-decoration:none;font-size:.78rem;font-weight:700}
 .pj-panel-viewer-link:hover{background:#b91c1c}
 .pj-panel-viewer-link:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pj-panel-3d{display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:1rem;padding:2rem;text-align:center;background-size:cover;background-position:center;position:relative}
@@ -1040,7 +1042,7 @@ function buildPanel(ap){
   const embedUrl=A360_EMBED_URLS[ap.a360Link]||ap.a360Link;
   let viewer;
   if(show3d){
-    viewer='<div class="pj-panel-viewer"><iframe title="Modelo 3D: '+ap.title+'" src="'+embedUrl+'" loading="eager" allow="fullscreen;accelerometer;autoplay;camera;gyroscope;microphone;xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-top-navigation allow-top-navigation-by-user-activation allow-orientation-lock"></iframe><a class="pj-panel-viewer-link" href="'+ap.a360Link+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir modelo en Autodesk A360 en una pestaña nueva">Abrir modelo en A360</a></div>';
+    viewer='<div class="pj-panel-viewer-column"><div class="pj-panel-viewer"><iframe title="Modelo 3D: '+ap.title+'" src="'+embedUrl+'" loading="eager" allow="fullscreen;accelerometer;autoplay;camera;gyroscope;microphone;xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-top-navigation allow-top-navigation-by-user-activation allow-orientation-lock"></iframe></div><div class="pj-panel-viewer-actions"><a class="pj-panel-viewer-link" href="'+ap.a360Link+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir modelo en Autodesk A360 en una pestaña nueva">Abrir modelo en A360</a></div></div>';
   }
   else{const extraBtn=has3d?'<button class="btn-3d" onclick="openPanel('+ACTIVE_PJ+',\'3d\',event)" style="margin-top:.5rem">Ver Modelo 3D en A360</button>':'';viewer='<div class="pj-panel-viewer"><div class="pj-panel-no3d"><p style="font-size:2.5rem"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.12em"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></p><p>'+(ap.serviceDescription||ap.description)+'</p>'+extraBtn+'</div></div>';}
   const toggleBtn=has3d?'<button class="btn-3d" onclick="openPanel('+ACTIVE_PJ+',\''+toggleMode+'\',event)">'+toggleLabel+'</button>':'';
