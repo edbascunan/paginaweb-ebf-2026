@@ -985,6 +985,21 @@ document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!==
 <script>
 const SCRIPT='https://hook.us2.make.com/81tos1plmsxi08xqiq73dq6b9ehx5plj';
 // GAS + EmailJS reemplazados por Make (Webhook → Google Sheets → Gmail)
+// Skip Autodesk's Android short-link redirect to its non-embeddable /m/ page.
+const A360_EMBED_URLS={
+  'https://a360.co/3F30QcX':'https://gmail5019043.autodesk360.com/g/shares/SH286ddQT78850c0d8a4932a84e9cb42c7d4',
+  'https://a360.co/3RsZj2B':'https://gmail5019043.autodesk360.com/g/shares/SH286ddQT78850c0d8a4ca6287c9a4dbfba4',
+  'https://a360.co/3RX3LXt':'https://gmail5019043.autodesk360.com/g/shares/SH286ddQT78850c0d8a4b9220d117eff9243',
+  'https://a360.co/42TBN5j':'https://gmail5019043.autodesk360.com/g/shares/SH286ddQT78850c0d8a4ce363adae09c0945',
+  'https://a360.co/42XEDEU':'https://gmail5019043.autodesk360.com/g/shares/SH286ddQT78850c0d8a42a9a5d089a745524',
+  'https://a360.co/431MdOV':'https://gmail5019043.autodesk360.com/g/shares/SH286ddQT78850c0d8a4ff8c461a7167cd8d',
+  'https://a360.co/438pQHx':'https://gmail5019043.autodesk360.com/g/shares/SH286ddQT78850c0d8a4beb36eed7c26edde',
+  'https://a360.co/44wyWAl':'https://gmail5019043.autodesk360.com/g/shares/SH286ddQT78850c0d8a4ad7304eec775e721',
+  'https://a360.co/44z9sm4':'https://gmail5019043.autodesk360.com/g/shares/SH286ddQT78850c0d8a4c7e9301219f894ec',
+  'https://a360.co/4dhf5aU':'https://gmail5019043.autodesk360.com/g/shares/SH286ddQT78850c0d8a48acb3058d372ec31',
+  'https://a360.co/4m2wYxT':'https://gmail5019043.autodesk360.com/g/shares/SH286ddQT78850c0d8a4c8bc9e2f6a2c271a',
+  'https://a360.co/4rkicFp':'https://gmail5019043.autodesk360.com/g/shares/SH90d2dQT28d5b602811546ffaa343ec156b'
+};
 const PJS=[
   {cat:'Obras Civiles',title:'Urbanización Antupiren',description:'Elaboración de presupuesto objetivo, cubicaciones, cotizaciones, programación de obra y control de recursos. Jefe de Oficina Técnica.',images:['/img/antu1.webp','/img/antu2.webp','/img/antu3.webp'],a360Link:'default',serviceDescription:'Servicios integrales de gestión de proyectos:\n\n• Cubicaciones detalladas de materiales\n• Cotizaciones y Análisis de Precios Unitarios\n• Elaboración de presupuestos\n• Análisis de gastos generales\n• Programación, Control y seguimiento de obra',services:['Cubicaciones','Presupuestos'],client:'Constructora Antupiren',date:'2023',location:'Santiago, Chile'},
   {cat:'Obras Civiles',title:'Urbanización El Peñón M6',description:'Elaboración de presupuesto objetivo, cubicaciones, cotizaciones, programación de obra y control de recursos.',images:['/img/m61.webp','/img/m62.webp','https://i.postimg.cc/jqk8NRjh/M63.png'],a360Link:'default',serviceDescription:'Servicios integrales de gestión de proyectos:\n\n• Cubicaciones detalladas de materiales\n• Cotizaciones y Análisis de Precios Unitarios\n• Elaboración de presupuestos\n• Análisis de gastos generales\n• Programación, Control y seguimiento de obra',services:['Cubicaciones','Presupuestos'],client:'Constructora El Peñón',date:'2023',location:'Santiago, Chile'},
@@ -1022,9 +1037,10 @@ function buildPanel(ap){
   const toggleLabel=show3d?'Ver Descripción':'Ver Modelo 3D';
   const toggleMode=show3d?'info':'3d';
   const has3d=ap.a360Link&&ap.a360Link!=='default';
+  const embedUrl=A360_EMBED_URLS[ap.a360Link]||ap.a360Link;
   let viewer;
   if(show3d){
-    viewer='<div class="pj-panel-viewer"><iframe title="Modelo 3D: '+ap.title+'" src="'+ap.a360Link+'" loading="lazy" allow="fullscreen;accelerometer;autoplay;camera;gyroscope;microphone;xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-top-navigation allow-top-navigation-by-user-activation allow-orientation-lock"></iframe><a class="pj-panel-viewer-link" href="'+ap.a360Link+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir modelo en Autodesk A360 en una pestaña nueva">Abrir modelo en A360</a></div>';
+    viewer='<div class="pj-panel-viewer"><iframe title="Modelo 3D: '+ap.title+'" src="'+embedUrl+'" loading="eager" allow="fullscreen;accelerometer;autoplay;camera;gyroscope;microphone;xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-top-navigation allow-top-navigation-by-user-activation allow-orientation-lock"></iframe><a class="pj-panel-viewer-link" href="'+ap.a360Link+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir modelo en Autodesk A360 en una pestaña nueva">Abrir modelo en A360</a></div>';
   }
   else{const extraBtn=has3d?'<button class="btn-3d" onclick="openPanel('+ACTIVE_PJ+',\'3d\',event)" style="margin-top:.5rem">Ver Modelo 3D en A360</button>':'';viewer='<div class="pj-panel-viewer"><div class="pj-panel-no3d"><p style="font-size:2.5rem"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.12em"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></p><p>'+(ap.serviceDescription||ap.description)+'</p>'+extraBtn+'</div></div>';}
   const toggleBtn=has3d?'<button class="btn-3d" onclick="openPanel('+ACTIVE_PJ+',\''+toggleMode+'\',event)">'+toggleLabel+'</button>':'';
